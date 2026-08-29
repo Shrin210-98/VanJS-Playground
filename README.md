@@ -79,46 +79,95 @@ Rules:
 ## Project Structure
 ccms.com/api/
 ├── cmd/
-│   └── api/
-│       └── main.go              # Entry point
+│ └── api/
+│ └── main.go # Application entry point
+│
 ├── internal/
-│   ├── constants/
-│   │   ├── constants.go         # Application constants
-│   │   └── permissions.go       # Default permissions
-│   ├── database/
-│   │   ├── sql/
-│   │   │   ├── schemas/         # Database schema files
-│   │   │   └── queries/         # SQL query files
-│   │   ├── models.go            # Generated models
-│   │   ├── querier.go           # Generated querier interface
-│   │   └── *.sql.go             # Generated query functions
-│   ├── handlers/
-│   │   ├── auth.go              # Authentication handlers
-│   │   ├── handler.go           # Main handler struct
-│   │   ├── employees/           # Employee handlers
-│   │   └── users/               # User handlers
-│   ├── server/
-│   │   ├── server.go            # Server setup
-│   │   ├── routes.go            # Route definitions
-│   │   └── middleware.go        # Middleware functions
-│   └── utils/
-│       ├── jwt.go               # JWT utilities
-│       ├── password.go          # Password hashing
-│       ├── response.go          # Response helpers
-│       ├── db_errors.go         # Database error handling
-│       ├── validator.go         # Validation utilities
-│       └── permissions.go       # Permission helpers
-├── migrations/                  # Database migrations
+│ ├── constants/
+│ │ ├── constants.go # Application constants (timeouts, user types, CORS)
+│ │ └── permissions.go # Default permission templates and helpers
+│ │
+│ ├── database/
+│ │ ├── sql/
+│ │ │ ├── schemas/
+│ │ │ │ ├── 01_tenants.sql # Tenants table
+│ │ │ │ ├── 02_roles.sql # Roles table (permission templates)
+│ │ │ │ ├── 03_users.sql # Users table (with role_id, permissions_override)
+│ │ │ │ ├── 04_departments.sql # Departments table
+│ │ │ │ ├── 05_positions.sql # Positions table
+│ │ │ │ ├── 06_employees.sql # Employees table
+│ │ │ │ ├── 07_user_profiles.sql # User profiles table
+│ │ │ │ ├── 08_user_tokens.sql # User tokens table
+│ │ │ │ └── 09_refresh_tokens.sql # Refresh tokens table
+│ │ │ │
+│ │ │ └── queries/
+│ │ │ ├── tenants.sql # Tenant queries
+│ │ │ ├── users.sql # User queries (CRUD, filters, roles)
+│ │ │ ├── employees.sql # Employee queries
+│ │ │ ├── departments.sql # Department queries
+│ │ │ ├── positions.sql # Position queries
+│ │ │ └── roles.sql # Role queries
+│ │ │
+│ │ ├── models.go # Generated: Database models
+│ │ ├── querier.go # Generated: Querier interface
+│ │ ├── tenants.sql.go # Generated: Tenant query functions
+│ │ ├── users.sql.go # Generated: User query functions
+│ │ ├── employees.sql.go # Generated: Employee query functions
+│ │ ├── departments.sql.go # Generated: Department query functions
+│ │ ├── positions.sql.go # Generated: Position query functions
+│ │ ├── roles.sql.go # Generated: Role query functions
+│ │ └── db.go # Generated: Database connection
+│ │
+│ ├── handlers/
+│ │ ├── auth.go # Authentication handlers (Login, Register)
+│ │ ├── handler.go # Main Handler struct and NewHandler
+│ │ ├── profile.go # User profile handlers (GetUserProfile, UpdateUserProfile)
+│ │ │
+│ │ ├── employees/
+│ │ │ ├── employees.go # Employee CRUD handlers
+│ │ │ ├── departments.go # Department CRUD handlers
+│ │ │ ├── positions.go # Position CRUD handlers
+│ │ │ └── requests.go # Request structs with validation
+│ │ │
+│ │ └── users/
+│ │ ├── users.go # User CRUD handlers
+│ │ └── requests.go # User request structs
+│ │
+│ ├── server/
+│ │ ├── server.go # HTTP server setup and database connection
+│ │ ├── routes.go # Route registration
+│ │ └── middleware.go # Middleware (CORS, Logger, Auth)
+│ │
+│ └── utils/
+│ ├── jwt.go # JWT token generation and validation
+│ ├── password.go # Password hashing (bcrypt)
+│ ├── response.go # API response helpers
+│ ├── db_errors.go # Database error handling
+│ ├── validator.go # Request validation
+│ └── permissions.go # Permission filtering and flattening
+│
+├── migrations/
+│ ├── 000001_init_schema.up.sql # Initial schema migration
+│ └── 000001_init_schema.down.sql # Rollback migration
+│
 ├── nginx/
-│   └── nginx.conf               # Nginx configuration
+│ └── nginx.conf # Nginx reverse proxy configuration
+│
 ├── .github/
-│   └── workflows/
-│       └── ci.yml               # CI/CD workflow
-├── docker-compose.yml           # Docker compose configuration
-├── Makefile                     # Build instructions
-├── sqlc.yaml                    # sqlc configuration
-├── .env                         # Environment variables
-└── go.mod                       # Module dependencies
+│ └── workflows/
+│ └── ci.yml # GitHub Actions CI/CD workflow
+│
+├── docker-compose.yml # Docker Compose for production
+├── docker-compose.dev.yml # Docker Compose for development
+├── Dockerfile # Production Dockerfile
+├── Dockerfile.dev # Development Dockerfile
+├── Makefile # Build and development commands
+├── sqlc.yaml # sqlc configuration
+├── .env # Environment variables (not committed)
+├── .env.example # Example environment variables
+├── go.mod # Go module definition
+├── go.sum # Go module checksums
+└── README.md # Project documentation
 
 ## Makefile Commands
 make run          # Run locally

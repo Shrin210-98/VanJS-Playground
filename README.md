@@ -85,38 +85,16 @@ ccms.com/api/
 │
 ├── internal/
 │ ├── constants/
-│ │ ├── constants.go # Application constants (timeouts, user types, CORS)
+│ │ ├── config.go  # Application constants (timeouts, user types, CORS)
+│ │ ├── defaults.go # Default values (pagination, lockout settings)
 │ │ └── permissions.go # Default permission templates and helpers
 │ │
 │ ├── database/
 │ │ ├── sql/
-│ │ │ ├── schemas/
-│ │ │ │ ├── 01_tenants.sql # Tenants table
-│ │ │ │ ├── 02_roles.sql # Roles table (permission templates)
-│ │ │ │ ├── 03_users.sql # Users table (with role_id, permissions_override)
-│ │ │ │ ├── 04_departments.sql # Departments table
-│ │ │ │ ├── 05_positions.sql # Positions table
-│ │ │ │ ├── 06_employees.sql # Employees table
-│ │ │ │ ├── 07_user_profiles.sql # User profiles table
-│ │ │ │ ├── 08_user_tokens.sql # User tokens table
-│ │ │ │ └── 09_refresh_tokens.sql # Refresh tokens table
-│ │ │ │
-│ │ │ └── queries/
-│ │ │ ├── tenants.sql # Tenant queries
-│ │ │ ├── users.sql # User queries (CRUD, filters, roles)
-│ │ │ ├── employees.sql # Employee queries
-│ │ │ ├── departments.sql # Department queries
-│ │ │ ├── positions.sql # Position queries
-│ │ │ └── roles.sql # Role queries
-│ │ │
+│ │ │ ├── schemas/ # Database table definitions (001_init.sql, 002_users.sql, etc.)
+│ │ │ └── queries/  # SQL queries (users.sql, employees.sql, etc.)
 │ │ ├── models.go # Generated: Database models
 │ │ ├── querier.go # Generated: Querier interface
-│ │ ├── tenants.sql.go # Generated: Tenant query functions
-│ │ ├── users.sql.go # Generated: User query functions
-│ │ ├── employees.sql.go # Generated: Employee query functions
-│ │ ├── departments.sql.go # Generated: Department query functions
-│ │ ├── positions.sql.go # Generated: Position query functions
-│ │ ├── roles.sql.go # Generated: Role query functions
 │ │ └── db.go # Generated: Database connection
 │ │
 │ ├── handlers/
@@ -125,28 +103,13 @@ ccms.com/api/
 │ │ ├── profile.go # User profile handlers (GetUserProfile, UpdateUserProfile)
 │ │ │
 │ │ ├── employees/
-│ │ │ ├── employees.go # Employee CRUD handlers
-│ │ │ ├── departments.go # Department CRUD handlers
-│ │ │ ├── positions.go # Position CRUD handlers
-│ │ │ └── requests.go # Request structs with validation
-│ │ │
 │ │ └── users/
-│ │ ├── users.go # User CRUD handlers
-│ │ └── requests.go # User request structs
-│ │
 │ ├── server/
 │ │ ├── server.go # HTTP server setup and database connection
 │ │ ├── routes.go # Route registration
 │ │ └── middleware.go # Middleware (CORS, Logger, Auth)
 │ │
 │ └── utils/
-│ ├── jwt.go # JWT token generation and validation
-│ ├── password.go # Password hashing (bcrypt)
-│ ├── response.go # API response helpers
-│ ├── db_errors.go # Database error handling
-│ ├── validator.go # Request validation
-│ └── permissions.go # Permission filtering and flattening
-│
 ├── migrations/
 │ ├── 000001_init_schema.up.sql # Initial schema migration
 │ └── 000001_init_schema.down.sql # Rollback migration

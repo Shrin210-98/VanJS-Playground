@@ -77,6 +77,7 @@ Rules:
 3. Override wins for conflicting permissions
 
 ## Project Structure
+```
 ccms.com/api/
 ├── cmd/
 │ └── api/
@@ -168,6 +169,7 @@ ccms.com/api/
 ├── go.mod # Go module definition
 ├── go.sum # Go module checksums
 └── README.md # Project documentation
+```
 
 ## Makefile Commands
 make run          # Run locally
